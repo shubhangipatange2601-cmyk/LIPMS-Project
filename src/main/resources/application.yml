@@ -1,0 +1,25 @@
+
+spring:
+  application:
+    name: lipms
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lipms_db
+    username: lipms_app
+    password: Gaurav@1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+    keycloak:
+      server-url: http://localhost:8083
+      realm: lipms
+      admin:
+        client-id: lipms-backend
+        client-secret: ${KEYCLOAK_CLIENT_SECRET}
