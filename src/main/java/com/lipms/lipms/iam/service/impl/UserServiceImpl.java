@@ -162,7 +162,8 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() ->
                         new UserNotFoundException("User not found: " + userId));
 
-        user.setStatus(UserStatus.valueOf(requestDto.getStatus()));
+        //user.setStatus(UserStatus.valueOf(requestDto.status()));
+        user.setStatus(requestDto.status());
 
         userRepository.save(user);
     }
